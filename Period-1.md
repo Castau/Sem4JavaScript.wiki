@@ -445,60 +445,60 @@ Explain the differences between Java and JavaScript and Java and node. Topics yo
     }
     ```
   * **Error handling with async/await**
-  ```javascript
-    // Plain promises
-    const makeRequest = () => {
-        return callAPromise()
-        .then(() => callAPromise())
-        .then(() => callAPromise())
-        .then(() => callAPromise())
-        .then(() => callAPromise())
-        .then(() => {
-            throw new Error("oops");
-        })
-    }
+    ```javascript
+      // Plain promises
+      const makeRequest = () => {
+          return callAPromise()
+          .then(() => callAPromise())
+          .then(() => callAPromise())
+          .then(() => callAPromise())
+          .then(() => callAPromise())
+          .then(() => {
+              throw new Error("oops");
+          })
+      }
+ 
+      makeRequest()
+          .catch(err => {
+              console.log(err);
+              // output
+              // Error: oops at callAPromise.then.then.then.then.then (index.js:8:13)
+          })
 
-    makeRequest()
-        .catch(err => {
-            console.log(err);
-            // output
-            // Error: oops at callAPromise.then.then.then.then.then (index.js:8:13)
-        })
+      // async/await
+      const makeRequest = async () => {
+          await callAPromise()
+          await callAPromise()
+          await callAPromise()
+          await callAPromise()
+          await callAPromise()
+          throw new Error("oops");
+      }
 
-    // async/await
-    const makeRequest = async () => {
-        await callAPromise()
-        await callAPromise()
-        await callAPromise()
-        await callAPromise()
-        await callAPromise()
-        throw new Error("oops");
-    }
+      makeRequest()
+      .catch(err => {
+          console.log(err);
+          // output
+          // Error: oops at makeRequest (index.js:7:9)
+      })
 
-    makeRequest()
-    .catch(err => {
-        console.log(err);
-        // output
-        // Error: oops at makeRequest (index.js:7:9)
-    })
-
-  ```
+    ```
   * **Serial or parallel execution with async/await**
-  ```javascript
-    // serial
-    const makeRequest = async () => {
-        const value1 = await promise1()
-        const value2 = await promise2(value1)
-        return promise3(value1, value2)
-    }
+    ```javascript
+      // serial
+      const makeRequest = async () => {
+          const value1 = await promise1()
+          const value2 = await promise2(value1)
+          return promise3(value1, value2)
+      }
 
-    //parallel
-    async function printNamesParallel() {
-        const promise1 = fetchPerson(URL + '1');
-        const promise2 = fetchPerson(URL + '2');
-        (await Promise.all([promise1, promise2])).forEach(result => {
-            console.log(result.name);
-        });
-    }
+      //parallel
+      async function printNamesParallel() {
+          const promise1 = fetchPerson(URL + '1');
+          const promise2 = fetchPerson(URL + '2');
+          (await Promise.all([promise1, promise2])).forEach(result => {
+              console.log(result.name);
+          });
+      }
 
-  ```
+    ```
