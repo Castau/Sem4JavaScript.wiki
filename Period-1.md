@@ -105,250 +105,250 @@ Explain the differences between Java and JavaScript and Java and node. Topics yo
   const evens = numbers.filter(item => item % 2 === 0);
   console.log(evens); // [2, 4]
   ```
-> The reduce() method reduces an array of values down to just one value. To get the output value, it runs a reducer function on each element of the array. The callback argument is a function that will be called once for every item in the array. This function takes four arguments, but often only the first two are used.
->* accumulator - the returned value of the previous iteration
->* currentValue - the current item in the array
->* index - the index of the current item
->* array - the original array on which reduce was called
->* initialValue - this is optional. If provided, it will be used as the initial accumulator value in the first call to the callback function.
-```javascript
-const numbers = [1, 2, 3, 4];
-const sum = numbers.reduce(function (result, item) {
-  return result + item;
-}, 0);
-console.log(sum); // 10
-```
+  > The reduce() method reduces an array of values down to just one value. To get the output value, it runs a reducer function on each element of the array. The callback argument is a function that will be called once for every item in the array. This function takes four arguments, but often only the first two are used.
+    >* accumulator - the returned value of the previous iteration
+    >* currentValue - the current item in the array
+    >* index - the index of the current item
+    >* array - the original array on which reduce was called
+    >* initialValue - this is optional. If provided, it will be used as the initial accumulator value in the first call to the callback function.
+  ```javascript
+  const numbers = [1, 2, 3, 4];
+  const sum = numbers.reduce(function (result, item) {
+    return result + item;
+  }, 0);
+  console.log(sum); // 10
+  ```
 * **Provide examples of user-defined reusable modules implemented in Node.js (learnynode - 6)**
-```javascript
-// main.js
-const mymodule = require('./mymodule.js')
-const dir = process.argv[2]
-const filter = process.argv[3]
+  ```javascript
+  // main.js
+  const mymodule = require('./mymodule.js')
+  const dir = process.argv[2]
+  const filter = process.argv[3]
 
-mymodule(dir, filter, function (error, list) {
-  if (error) return console.log(error);
-  list.forEach(function (file) {
-	console.log(file)
+  mymodule(dir, filter, function (error, list) {
+    if (error) return console.log(error);
+    list.forEach(function (file) {
+  	console.log(file)
+    })
   })
-})
-..............
-// mymodule.js 
-const fs = require('fs')
-const path = require('path')
+  ..............
+  // mymodule.js 
+  const fs = require('fs')
+  const path = require('path')
 
-module.exports = function (dir, filter, callback) {
-  fs.readdir(dir, function (error, list) {
-	if (error) return callback(error);
-	list = list.filter(function (file) {
-	  return path.extname(file) === '.' + filter
-	})
+  module.exports = function (dir, filter, callback) {
+    fs.readdir(dir, function (error, list) {
+  	if (error) return callback(error);
+  	list = list.filter(function (file) {
+  	  return path.extname(file) === '.' + filter
+  	})
 	callback(null, list)
-  })
-}
-```
+    })
+  }
+  ```
 * **Provide examples and explain the es2015 features: `let`, `arrow functions`, `this`, `rest parameters`, `destructuring objects` and `arrays`, `maps`, `sets` etc**
->  * Variables declared with the let keyword can have Block Scope, which means that variables declared inside a block {} can not be accessed from outside the block, unlike var. let and const variables are not hoisted.
-```javascript
-function func(numb) {
-    let temp = 17;
-    return temp + numb;
-}
-// temp is only accessible in the function-scope
-```
-```javascript
-// ES5
-var multiply = function(a, b) {
-  return a * b;
-};
-// ES6
-const multiply = (a, b) => { return a * b };
-```
-> In JavaScript 'this' refers to different values depending on where it is used: In a method (a function with an object associated with it), 'this' refers to the owner object. Alone, 'this' refers to the global object. In a function (no object is associated with it), 'this' refers to the global object. In an event, 'this' refers to the element that received the event.
-> The rest parameter syntax allows us to represent an indefinite number of arguments as an array.
-```javascript
-function sum(...theArgs) { //.....
+  >* Variables declared with the let keyword can have Block Scope, which means that variables declared inside a block {} can not be accessed from outside the block, unlike var. let and const variables are not hoisted.
+  ```javascript
+  function func(numb) {
+      let temp = 17;
+      return temp + numb;
+  }
+  // temp is only accessible in the function-scope
+  ```
+  ```javascript
+  // ES5
+  var multiply = function(a, b) {
+    return a * b;
+  };
+  // ES6
+  const multiply = (a, b) => { return a * b };
+  ```
+  > In JavaScript 'this' refers to different values depending on where it is used: In a method (a function with an object associated with it), 'this' refers to the owner object. Alone, 'this' refers to the global object. In a function (no object is associated with it), 'this' refers to the global object. In an event, 'this' refers to the element that received the event.
+  > The rest parameter syntax allows us to represent an indefinite number of arguments as an array.
+  ```javascript
+  function sum(...theArgs) { //.....
 
-console.log(sum(1, 2));
-console.log(sum(1, 2, 3, 4));
-```
+  console.log(sum(1, 2));
+  console.log(sum(1, 2, 3, 4));
+  ```
 * **Provide an example of ES6 inheritance and reflect over the differences between Inheritance in Java and in ES6**
-> Unlike Java, JS Object inheritance is Prototype based. ES6 classes are just syntactic sugar to make it look similar to OOP languages like Java. Behind the scene, there’s no  class based inheritance but prototype based inheritance.
->* Class inheritance creates parent/child object taxonomies as a side-effect.
->* Prototypal Inheritance: A prototype is a working object instance. Objects inherit directly from other objects.
+  > Unlike Java, JS Object inheritance is Prototype based. ES6 classes are just syntactic sugar to make it look similar to OOP languages like Java. Behind the scene, there’s no  class based inheritance but prototype based inheritance.
+    >* Class inheritance creates parent/child object taxonomies as a side-effect.
+    >* Prototypal Inheritance: A prototype is a working object instance. Objects inherit directly from other objects.
 
-```typescript
-abstract class Shape {
-    private _color: string;
-    constructor(color: string) {
-        this._color = color;
-    }
-    abstract get area(): number;
-    abstract get perimeter(): number;
+  ```typescript
+  abstract class Shape {
+      private _color: string;
+      constructor(color: string) {
+          this._color = color;
+      }
+      abstract get area(): number;
+      abstract get perimeter(): number;
 
-    get color() { return this._color }
-    set color(val: string) { this._color = val }
+      get color() { return this._color }
+      set color(val: string) { this._color = val }
 
-    public toString(): string {
-        return `color: ${this.color}`;
-    }
-}
+      public toString(): string {
+          return `color: ${this.color}`;
+      }
+  }
 
-class Circle extends Shape {
-    _radius: number;
+  class Circle extends Shape {
+      _radius: number;
 
-    constructor(color: string, radius: number) {
-        super(color); 
-        this._radius = radius;
-    }
+      constructor(color: string, radius: number) {
+          super(color); 
+          this._radius = radius;
+      }
     
-    get radius() { return this._radius }
-    set radius(val: number) { this._radius = val }
+      get radius() { return this._radius }
+      set radius(val: number) { this._radius = val }
 
-    get area(): number { return Math.PI * Math.pow(this._radius, 2) }
-    get perimeter(): number { return 2 * this._radius * Math.PI }
+      get area(): number { return Math.PI * Math.pow(this._radius, 2) }
+      get perimeter(): number { return 2 * this._radius * Math.PI }
 
-    public toString(): string {
-        return `color: ${this.color}, radius: ${this.radius}`;
-    }
-}
-```
+      public toString(): string {
+          return `color: ${this.color}, radius: ${this.radius}`;
+      }
+  }
+  ```
 * **Explain and demonstrate, how to implement your own events, how to emit events and how to listen for such events**
-> If there is no listener for the event, this code does nothing. If there are multiple listeners, they are all called, one after another, with the same arguments.
-```javascript
-const EventEmitter = require("events");
-const numbers = process.argv.slice(2).map(nas => Number(nas))
-class MyEventPublisher extends EventEmitter {
-    _numbers = [];
-    addNumber(number) {
-        this._numbers.push(number)
-        if (number % 2 === 0) {
-            this.emit("even", { number })
-        }
-        else {
-            this.emit("odd", { number })
-        }
-        if (number >= 100) {
-            this.emit("high", { number })
-        }
-        else {
-            this.emit("low", { number })
-        }
-    }
-}
-const publisher = new MyEventPublisher();
-publisher.on("odd", (n) => console.log(`ODD: ${n.number}`))
-publisher.on("even", (n) => console.log(`EVEN: ${n.number}`))
-publisher.on("low", (n) => console.log(`LOW: ${n.number}`))
-publisher.on("high", (n) => console.log(`HIGH: ${n.number}`))
-publisher.on("high", (n) => console.log(`HIGH: ${n.number}`))
-```
+  > If there is no listener for the event, this code does nothing. If there are multiple listeners, they are all called, one after another, with the same arguments.
+  ```javascript
+  const EventEmitter = require("events");
+  const numbers = process.argv.slice(2).map(nas => Number(nas))
+  class MyEventPublisher extends EventEmitter {
+      _numbers = [];
+      addNumber(number) {
+          this._numbers.push(number)
+          if (number % 2 === 0) {
+              this.emit("even", { number })
+          }
+          else {
+              this.emit("odd", { number })
+          }
+          if (number >= 100) {
+              this.emit("high", { number })
+          }
+          else {
+              this.emit("low", { number })
+          }
+      }
+  }
+  const publisher = new MyEventPublisher();
+  publisher.on("odd", (n) => console.log(`ODD: ${n.number}`))
+  publisher.on("even", (n) => console.log(`EVEN: ${n.number}`))
+  publisher.on("low", (n) => console.log(`LOW: ${n.number}`))
+  publisher.on("high", (n) => console.log(`HIGH: ${n.number}`))
+  publisher.on("high", (n) => console.log(`HIGH: ${n.number}`))
+  ```
 
 ### ES6,7,8,ES-next and TypeScript
 * **Provide examples with es-next, running in a browser, using Babel and Webpack**
-> I don't understand what I'm supposed to show in this question?
-> Exercises regarding babel and webpack can be found here:
+  > I don't understand what I'm supposed to show in this question?
+  > Exercises regarding babel and webpack can be found here:
 * **Explain the two strategies for improving JavaScript: Babel and ES6 (es2015) + ES-Next, versus Typescript. What does it require to use these technologies: In our backend with Node and in (many different) Browsers**
-> With babel it's possible to write Javascript in ES6 or newer and have babel transpiling it to ES5 which is supported by most browsers. 
-> Typescript is a highlevel language on top of javascript and also comes with a transpiler like babel. 
+  > With babel it's possible to write Javascript in ES6 or newer and have babel transpiling it to ES5 which is supported by most browsers. 
+  > Typescript is a highlevel language on top of javascript and also comes with a transpiler like babel. 
 * **Provide a number of examples to demonstrate the benefits of using TypeScript, including, types,  interfaces, classes and generics**
-```typescript
-// interface and types
-interface IBook {
-    title: string
-    readonly author: string
-    published?: Date
-    pages?: number
-}
+  ```typescript
+  // interface and types
+  interface IBook {
+      title: string
+      readonly author: string
+      published?: Date
+      pages?: number
+  }
 
-// class
-class Book implements IBook {
-    constructor(private _title: string, private _author: string, private _published: Date, private _pages: number) { };
+  // class
+  class Book implements IBook {
+      constructor(private _title: string, private _author: string, private _published: Date, private _pages: number) { };
 
-    get title() { return this._title }
-    set title(val: string) { this._title = val }
+      get title() { return this._title }
+      set title(val: string) { this._title = val }
 
-    get author() { return this._author }
+      get author() { return this._author }
 
-    get published() { return this._published }
-    set published(val: Date) { this._published = val }
+      get published() { return this._published }
+      set published(val: Date) { this._published = val }
 
-    get pages() { return this._pages }
-    set pages(val: number) { this._pages = val }
-}
+      get pages() { return this._pages }
+      set pages(val: number) { this._pages = val }
+  }
+ 
+  // generic function
+  function reverseArr<T>(array : T[]){
+      return array.reverse()
+  }
 
-// generic function
-function reverseArr<T>(array : T[]){
-    return array.reverse()
-}
+  // generic class
+  class DataHolder<T> {
+      _t: T;
+      constructor(t: T) {
+          this._t = t;
+      }
 
-// generic class
-class DataHolder<T> {
-    _t: T;
-    constructor(t: T) {
-        this._t = t;
-    }
-
-    get value() { return this._t }
-    set value(val: T) { this._t = val }
-}
-```
+      get value() { return this._t }
+      set value(val: T) { this._t = val }
+  }
+  ```
 * **Explain the ECMAScript Proposal Process for how new features are added to the language (the TC39 Process)**
-> The TC39 is made up of members who are typically browser vendors and large companies who’ve invested heavily in the web. When a new proposal is created, that proposal has to go through certain stages before it becomes part of the official specification. It’s important to keep in mind that in order for any proposal to move from one stage to another, a consensus among the TC39 must be met. This means that a large majority must agree while nobody strongly disagrees enough to veto a specific proposal. Each new proposal starts off at Stage 0 and moves up through the different stages if the members choose so. If a proposal reaches and completes the final stage, the proposal is ready for inclusion in the formal ECMAScript standard. As of 2016, a new version of ECMAScript is released every year with whatever features are ready at that time. What that means is that any Stage 4 proposals that exist when a new release happens, will be included in the release for that year.
-  >* [Source](https://medium.com/free-code-camp/ecmascript-tc39-and-the-history-of-javascript-26067498feb9)
+  > The TC39 is made up of members who are typically browser vendors and large companies who’ve invested heavily in the web. When a new proposal is created, that proposal has to go through certain stages before it becomes part of the official specification. It’s important to keep in mind that in order for any proposal to move from one stage to another, a consensus among the TC39 must be met. This means that a large majority must agree while nobody strongly disagrees enough to veto a specific proposal. Each new proposal starts off at Stage 0 and moves up through the different stages if the members choose so. If a proposal reaches and completes the final stage, the proposal is ready for inclusion in the formal ECMAScript standard. As of 2016, a new version of ECMAScript is released every year with whatever features are ready at that time. What that means is that any Stage 4 proposals that exist when a new release happens, will be included in the release for that year.
+    >* [Source](https://medium.com/free-code-camp/ecmascript-tc39-and-the-history-of-javascript-26067498feb9)
 
 ### Callbacks, Promises and async/await
 * **Explain about (ES-6) promises in JavaScript including, the problems they solve, a quick explanation of the Promise API and:**
-> A Promise represents the result of an operation that hasn't been completed yet, but will at some point in the future. An example of such an operation is the network request fetch. There is no way to determine when the response will be received. This can be problematic if other operations are dependent on the completion of fetch. Without Promises, we would have to use callbacks to deal with actions that need to happen in sequence. This isn't necessarily a problem if we there's one asynchronous action, but if we need to complete multiple asynchronous steps in sequence, callbacks become unmanageable and result in the infamous callback hell.
-```javascript
-function get(url) {
-  return new Promise(function(resolve, reject) {
-    var req = new XMLHttpRequest();
-    req.open('GET', url);
-    req.onload = function() {
-      if (req.status == 200) { 
-          resolve(req.response); /* PROMISE RESOLVED */
-      } else { 
-          reject(Error(req.statusText)); /* PROMISE REJECTED */
-      }
-    };
-    req.onerror = function() { reject(Error("Network Error")); };
-    req.send();
-  });
-}
-```
-  * **Example(s) that demonstrate how to avoid the callback hell (“Pyramid of Doom")**
-```javascript
-function getPlanetforFirstSpeciesInFirstMovieForPerson(id) {
-    let swapiObj = {};
-    fetch('https://swapi.co/api/people/' + id)
-        .then(res => res.json())
-        .then(data => {
-            swapiObj.name = data.name;
-            return data.films[0];
-        })
-        .then(film_url => fetch(film_url))
-        .then(res => res.json())
-        .then(data => {
-            swapiObj['First film'] = data.title;
-            return data.species[0];
-        })
-        .catch(err => console.log('Error: ', err))
-        .finally(() =>
-            console.log('Promises', JSON.stringify(swapiObj, null, '\t'))
-        );
-}
-```
-  * **Example(s) that demonstrate how to execute asynchronous (promise-based) code in serial or parallel**
-```javascript
-async function printNamesParallel() {
-    const promise1 = fetchPerson(URL + '1');
-    const promise2 = fetchPerson(URL + '2');
-    (await Promise.all([promise1, promise2])).forEach(result => {
-        console.log(result.name);
+  > A Promise represents the result of an operation that hasn't been completed yet, but will at some point in the future. An example of such an operation is the network request fetch. There is no way to determine when the response will be received. This can be problematic if other operations are dependent on the completion of fetch. Without Promises, we would have to use callbacks to deal with actions that need to happen in sequence. This isn't necessarily a problem if we there's one asynchronous action, but if we need to complete multiple asynchronous steps in sequence, callbacks become unmanageable and result in the infamous callback hell.
+  ```javascript
+  function get(url) {
+    return new Promise(function(resolve, reject) {
+      var req = new XMLHttpRequest();
+      req.open('GET', url);
+      req.onload = function() {
+        if (req.status == 200) { 
+            resolve(req.response); /* PROMISE RESOLVED */
+        } else { 
+            reject(Error(req.statusText)); /* PROMISE REJECTED */
+        }
+      };
+      req.onerror = function() { reject(Error("Network Error")); };
+      req.send();
     });
-}
+  }
+  ```
+  * **Example(s) that demonstrate how to avoid the callback hell (“Pyramid of Doom")**
+    ```javascript
+    function getPlanetforFirstSpeciesInFirstMovieForPerson(id) {
+        let swapiObj = {};
+        fetch('https://swapi.co/api/people/' + id)
+            .then(res => res.json())
+            .then(data => {
+                swapiObj.name = data.name;
+                return data.films[0];
+            })
+            .then(film_url => fetch(film_url))
+            .then(res => res.json())
+            .then(data => {
+                swapiObj['First film'] = data.title;
+                return data.species[0];
+            })
+            .catch(err => console.log('Error: ', err))
+            .finally(() =>
+                console.log('Promises', JSON.stringify(swapiObj, null, '\t'))
+            );
+    }
+    ```
+  * **Example(s) that demonstrate how to execute asynchronous (promise-based) code in serial or parallel**
+    ```javascript
+    async function printNamesParallel() {
+        const promise1 = fetchPerson(URL + '1');
+        const promise2 = fetchPerson(URL + '2');
+        (await Promise.all([promise1, promise2])).forEach(result => {
+            console.log(result.name);
+        });
+    }
 
-```
+    ```
   * **Example(s) that demonstrate how to implement our own promise-solutions**
     ```javascript
     var myPromise = new Promise(function(resolve, reject) { 
