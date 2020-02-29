@@ -32,79 +32,79 @@ Explain the differences between Java and JavaScript and Java and node. Topics yo
   >* SpiderMonkey is developed by Mozilla for use in Firefox
   >* JavaScriptCore is Apple's engine for its Safari browser
   >The Javascript engine works inside an environment, which provides additional features that can be used at runtime. Javascript code is executed in a single thread. But, it doesn’t mean that the whole Javascript runtime environment works in a single thread. The thread pool exists in Javascript runtime. Typically the runtime system will have some responsibility for setting up and managing the stack and heap, and may include features such as garbage collection, threads or other dynamic features built into the language.
->* Chrome runtime enviorment
->* Node.js runtime environment
+  >* Chrome runtime enviorment
+  >* Node.js runtime environment
 * **Explain (some) of the purposes with the tools Babel and WebPack and how they differ from each other. Use examples from the exercises**
-> Babel is a transpiler. It can translate all kinds of high version ECMAScript into ES5, which is more widely supported by browsers (especially older versions). It's main job is to turn unsupported or cutting-edge language features into ES5. Webpack is, among other things, a dependency analyzer and module bundler. The general concept is that Webpack packages modules with complex dependency relationships into bundles. When webpack processes dependencies, it must turn everything into javascript because webpack works on top of javascript. As a result, it uses different loaders to translate different types of resources/code into javascript. When we need ES6 or ES7 features, we use babel-loader to accomplish this.
+  > Babel is a transpiler. It can translate all kinds of high version ECMAScript into ES5, which is more widely supported by browsers (especially older versions). It's main job is to turn unsupported or cutting-edge language features into ES5. Webpack is, among other things, a dependency analyzer and module bundler. The general concept is that Webpack packages modules with complex dependency relationships into bundles. When webpack processes dependencies, it must turn everything into javascript because webpack works on top of javascript. As a result, it uses different loaders to translate different types of resources/code into javascript. When we need ES6 or ES7 features, we use babel-loader to accomplish this.
 
 ### Explain using sufficient code examples the following features in JavaScript (and node)
 * **Variable/function-Hoisting**
-> Hoisting is the default behaviour, all declarations are moved to the top of the scope (script or function). Assignments are not moved. Because of this, all variable- and value declarations and assignments should be kept together, preferably at the top of the current scope. Functions are hoisted completely. Variables declared with the let keyword can have Block Scope, which means that variables declared inside a block {} can not be accessed from outside the block, unlike var. let and const variables are not hoisted.
+  > Hoisting is the default behaviour, all declarations are moved to the top of the scope (script or function). Assignments are not moved. Because of this, all variable- and value declarations and assignments should be kept together, preferably at the top of the current scope. Functions are hoisted completely. Variables declared with the let keyword can have Block Scope, which means that variables declared inside a block {} can not be accessed from outside the block, unlike var. let and const variables are not hoisted.
 * **`this` in JavaScript and how it differs from what we know from Java/.net**
-> In JavaScript 'this' refers to different values depending on where it is used: In a method (a function with an object associated with it), 'this' refers to the owner object. Alone, 'this' refers to the global object. In a function (no object is associated with it), 'this' refers to the global object. In an event, 'this' refers to the element that received the event. In Java, 'this' refers to the current instance object on which the method is executed. All methods are associated with an object in Java.
+  > In JavaScript 'this' refers to different values depending on where it is used: In a method (a function with an object associated with it), 'this' refers to the owner object. Alone, 'this' refers to the global object. In a function (no object is associated with it), 'this' refers to the global object. In an event, 'this' refers to the element that received the event. In Java, 'this' refers to the current instance object on which the method is executed. All methods are associated with an object in Java.
 * **Function Closures and the JavaScript Module Pattern**
-> A closure is a function having access to the parent scope, even after the parent function has closed.
-```javascript
-let add = (function () {
-  let counter = 0;
-  return function () {counter += 1; return counter}
-})();
-```
-> The variable add is assigned the return value of a self-invoking function. The self-invoking function only runs once. It sets the counter 0, and returns a function expression.This way add becomes a function that can access the counter in the parent scope.The counter is protected by the scope of the anonymous function, and can only be changed using the add function.
+  > A closure is a function having access to the parent scope, even after the parent function has closed.
+  ```javascript
+  let add = (function () {
+    let counter = 0;
+    return function () {counter += 1; return counter}
+  })();
+  ```
+  > The variable add is assigned the return value of a self-invoking function. The self-invoking function only runs once. It sets the counter 0, and returns a function expression.This way add becomes a function that can access the counter in the parent scope.The counter is protected by the scope of the anonymous function, and can only be changed using the add function.
 
-> JavaScript Module Pattern relies on the next part (IIFE). In stead of using it only on functions, we can create an entire module with private and public functions. 
-```javascript
-var Module = (function () {
-    var privateMethod = function () {
+  > JavaScript Module Pattern relies on the next part (IIFE). In stead of using it only on functions, we can create an entire module with private and public functions. 
+  ```javascript
+  var Module = (function () {
+      var privateMethod = function () {
         // private code
+      };
+      return {
+      publicMethod: function () {
+        // I can call privateMethod()
+      }
     };
-    return {
-    publicMethod: function () {
-      // I can call privateMethod()
-    }
-  };
-})();
+  })();
 
-Module.publicMethod();
-```
+  Module.publicMethod();
+  ```
 
 * **Immediately-Invoked Function Expressions (IIFE)**
-> Immediately-Invoked Function Expressions (IIFE), pronounced "iffy", are a common JavaScript pattern that executes a function instantly after it's defined. Developers primarily use this pattern to ensure variables are only accessible within the scope of the defined function
-```javascript
-(function() {
-    // Code....
-})()
-```
+  > Immediately-Invoked Function Expressions (IIFE), pronounced "iffy", are a common JavaScript pattern that executes a function instantly after it's defined. Developers primarily use this pattern to ensure variables are only accessible within the scope of the defined function
+  ```javascript
+  (function() {
+      // Code....
+  })()
+  ```
 * **User-defined Callback Functions (writing your own functions that take a callback)**
-```javascript
-function add(n1, n2) {
-    return n1 + n2;
-}
+  ```javascript
+  function add(n1, n2) {
+      return n1 + n2;
+  }
 
-let sub = function (n1, n2) {
-    return n1 - n2
-}
+  let sub = function (n1, n2) {
+      return n1 - n2
+  }
 
-let calculate = function (n1, n2, callback) {
-    return `Result = ${callback(n1, n2)}`;
-};
+  let calculate = function (n1, n2, callback) {
+      return `Result = ${callback(n1, n2)}`;
+  };
 
-calculate(5, 8, add) // returns Result = 12 
-```
+  calculate(5, 8, add) // returns Result = 12 
+  ```
 * **Explain the methods `map()`, `filter()` and `reduce()`**
-> Map, reduce, and filter are all array methods in JavaScript. Each one will iterate over an array and perform a transformation or computation. Each will return a new array based on the result of the function.
-> The map() method is used for creating a new array from an existing one, applying a function to each one of the elements
-```javascript
-const numbers = [1, 2, 3, 4];
-const doubled = numbers.map(item => item * 2);
-console.log(doubled); // [2, 4, 6, 8]
-```
-> The filter() method takes each element in an array and it applies a conditional statement against it. If this conditional returns true, the element gets pushed to the output array.
-```javascript
-const numbers = [1, 2, 3, 4];
-const evens = numbers.filter(item => item % 2 === 0);
-console.log(evens); // [2, 4]
-```
+  > Map, reduce, and filter are all array methods in JavaScript. Each one will iterate over an array and perform a transformation or computation. Each will return a new array based on the result of the function.
+  > The map() method is used for creating a new array from an existing one, applying a function to each one of the elements
+  ```javascript
+  const numbers = [1, 2, 3, 4];
+  const doubled = numbers.map(item => item * 2);
+  console.log(doubled); // [2, 4, 6, 8]
+  ```
+  > The filter() method takes each element in an array and it applies a conditional statement against it. If this conditional returns true, the element gets pushed to the output array.
+  ```javascript
+  const numbers = [1, 2, 3, 4];
+  const evens = numbers.filter(item => item % 2 === 0);
+  console.log(evens); // [2, 4]
+  ```
 > The reduce() method reduces an array of values down to just one value. To get the output value, it runs a reducer function on each element of the array. The callback argument is a function that will be called once for every item in the array. This function takes four arguments, but often only the first two are used.
 >* accumulator - the returned value of the previous iteration
 >* currentValue - the current item in the array
