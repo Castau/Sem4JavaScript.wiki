@@ -30,6 +30,7 @@ Explain the differences between Java and JavaScript and Java and node. Topics yo
   >* V8 from Google is the most used JavaScript engine
   >* SpiderMonkey is developed by Mozilla for use in Firefox
   >* JavaScriptCore is Apple's engine for its Safari browser  
+
   >The Javascript engine works inside an environment, which provides additional features that can be used at runtime. Javascript code is executed in a single thread. But, it doesn’t mean that the whole Javascript runtime environment works in a single thread. The thread pool exists in Javascript runtime. Typically the runtime system will have some responsibility for setting up and managing the stack and heap, and may include features such as garbage collection, threads or other dynamic features built into the language.
   >* Chrome runtime enviorment
   >* Node.js runtime environment
