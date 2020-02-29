@@ -29,9 +29,8 @@ Explain the differences between Java and JavaScript and Java and node. Topics yo
   >A Javascript engine is a program that executes Javascript code. The first Javascript engines were only interpreters (a program that directly executes code without requiring them previously to have been compiled into a machine language), but all relevant modern engines utilize just-in-time compilation (ia way of executing code that involves compilation during execution of a program – at run time – rather than before execution) for improved performance. In a browser, the Javascript engine runs in concert with the rendering engine via the Document Object Model. The use of Javascript engines is not limited to browsers. The Chrome V8 engine is a core component of the Node.js runtime system.
   >* V8 from Google is the most used JavaScript engine
   >* SpiderMonkey is developed by Mozilla for use in Firefox
-  >* JavaScriptCore is Apple's engine for its Safari browser
-  >The Javascript engine works inside an environment, which provides additional features that can be used at runtime.  
- Javascript code is executed in a single thread. But, it doesn’t mean that the whole Javascript runtime environment works in a single thread. The thread pool exists in Javascript runtime. Typically the runtime system will have some responsibility for setting up and managing the stack and heap, and may include features such as garbage collection, threads or other dynamic features built into the language.
+  >* JavaScriptCore is Apple's engine for its Safari browser  
+  >The Javascript engine works inside an environment, which provides additional features that can be used at runtime. Javascript code is executed in a single thread. But, it doesn’t mean that the whole Javascript runtime environment works in a single thread. The thread pool exists in Javascript runtime. Typically the runtime system will have some responsibility for setting up and managing the stack and heap, and may include features such as garbage collection, threads or other dynamic features built into the language.
   >* Chrome runtime enviorment
   >* Node.js runtime environment
 * **Explain (some) of the purposes with the tools Babel and WebPack and how they differ from each other. Use examples from the exercises**
