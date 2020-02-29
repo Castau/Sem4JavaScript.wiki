@@ -371,48 +371,48 @@ Explain the differences between Java and JavaScript and Java and node. Topics yo
 
 
   * **Example(s) that demonstrate error handling with promises**
-  ```javascript
-  async function getPlanetforFirstSpeciesInFirstMovieForPersonAsync(id) {
-    let swapiObj = {};
-    try {
-        const role = await fetch('https://swapi.co/api/people/' + id).then(res => res.json());
-        const firstfilm = await fetch(role.films[0]).then(res => res.json());
-        const firstspecie = await fetch(firstfilm.species[0]).then(res => res.json());
-        const homeworld = await fetch(firstspecie.homeworld).then(res => res.json());
-        swapiObj.name = role.name;
-        swapiObj['First film'] = firstfilm.title;
-        swapiObj['First species'] = firstspecie.name;
-        swapiObj['Homeworld for Specie'] = homeworld.name;
-    } catch (err) {
-        console.log(err);
-    } finally {
-        console.log('Async', JSON.stringify(swapiObj, null, '\t'));
-    }
+    ```javascript
+    async function getPlanetforFirstSpeciesInFirstMovieForPersonAsync(id) {
+      let swapiObj = {};
+      try {
+          const role = await fetch('https://swapi.co/api/people/' + id).then(res => res.json());
+          const firstfilm = await fetch(role.films[0]).then(res => res.json());
+          const firstspecie = await fetch(firstfilm.species[0]).then(res => res.json());
+          const homeworld = await fetch(firstspecie.homeworld).then(res => res.json());
+          swapiObj.name = role.name;
+          swapiObj['First film'] = firstfilm.title;
+          swapiObj['First species'] = firstspecie.name;
+          swapiObj['Homeworld for Specie'] = homeworld.name;
+      } catch (err) {
+          console.log(err);
+      } finally {
+          console.log('Async', JSON.stringify(swapiObj, null, '\t'));
+      }
   
-  ```
+    ```
 * **Explain about JavaScripts async/await, how it relates to promises and reasons to use it compared to the plain promise API**
->* Async/await is a new way to write asynchronous code. Previous alternatives for asynchronous code are callbacks and promises.
->* Async/await is just syntax sugar built on top of promises. It cannot be used with plain callbacks or node callbacks.
->* Async/await is, like promises, non-blocking.
->* Async/await makes asynchronous code look and behave a little more like synchronous code. This is where all its power lies.
-```javascript
-// Plain promise
-const makeRequest = () =>
-  getJSON()
-    .then(data => {
-      console.log(data)
-      return "done"
-    })
-makeRequest()
+  >* Async/await is a new way to write asynchronous code. Previous alternatives for asynchronous code are callbacks and promises.
+  >* Async/await is just syntax sugar built on top of promises. It cannot be used with plain callbacks or node callbacks.
+  >* Async/await is, like promises, non-blocking.
+  >* Async/await makes asynchronous code look and behave a little more like synchronous code. This is where all its power lies.
+  ```javascript
+  // Plain promise
+  const makeRequest = () =>
+    getJSON()
+      .then(data => {
+        console.log(data)
+        return "done"
+      })
+  makeRequest()
 
-// async/await
-const makeRequest = async () => {
-  console.log(await getJSON())
-  return "done"
-}
-makeRequest()
-```
-> Any async function returns a promise implicitly, and the resolve value of the promise will be whatever you return from the function.
+  // async/await
+  const makeRequest = async () => {
+    console.log(await getJSON())
+    return "done"
+  }
+  makeRequest()
+  ```
+  > Any async function returns a promise implicitly, and the resolve value of the promise will be whatever you return from the function.
 **Provide examples to demonstrate**
   * **Why this often is the preferred way of handling promises**
     >* Concise and clean, no .then, no nesting
