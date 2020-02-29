@@ -1,4 +1,3 @@
-# Period 1 Learning Goals
 **Exercises done in this period**
 * [Week 1](https://github.com/Castau/Sem4JavaScript/tree/master/Afleveringer/Week1)
 * [Week 2](https://github.com/Castau/Sem4JavaScript/tree/master/Afleveringer/Week2)
